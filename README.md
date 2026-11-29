@@ -77,7 +77,7 @@ DLA-project/
 Clone the repository:
 
 ```bash
-git clone https://github.com/suudenas cetin/DLA-project.git
+git clone https://github.com/suudenascetin/DLA-project.git
 cd DLA-project
 ```
 
