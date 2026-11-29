@@ -1,59 +1,91 @@
 # Rock Paper Scissors Image Classification
 
-A Deep Learning course project comparing three different approaches for hand gesture classification using Convolutional Neural Networks and Transfer Learning.
+Deep Learning dersi kapsamında geliştirilen, taş, kâğıt ve makas el hareketlerini sınıflandırmayı amaçlayan bir görüntü sınıflandırma projesidir.
 
-## Project Overview
+## 1. Projenin Amacı
 
-The objective of this project is to classify images into three categories: Rock, Paper, and Scissors, and investigate the generalization performance of different deep learning approaches.
+Bu projede üç farklı Deep Learning yaklaşımı kullanılarak modellerin sınıflandırma başarısı ve genelleme performansı karşılaştırılmıştır.
 
-## Dataset
+- Baseline CNN
+- CNN + Data Augmentation
+- MobileNetV2 + Transfer Learning ve Fine-tuning
 
-The Rock Paper Scissors dataset contains 2,892 RGB images.
+## 2. Veri Seti
 
-| Dataset Split | Images |
+Projede toplam 2.892 RGB görüntü içeren Rock Paper Scissors veri seti kullanılmıştır.
+
+| Veri Seti | Görüntü Sayısı |
 |---|---:|
-| Training | 2,016 |
+| Training | 2.016 |
 | Validation | 504 |
 | Test | 372 |
-| Total | 2,892 |
+| Toplam | 2.892 |
 
-Images are resized to 128 × 128 pixels before training. The dataset is downloaded automatically within the notebook.
+Orijinal görüntüler 300 × 300 piksel boyutundadır. Eğitim öncesinde görüntüler 128 × 128 piksel boyutuna dönüştürülmüştür.
 
-## Implemented Models
+Veri seti notebook içerisindeki kodlar aracılığıyla otomatik olarak indirilmektedir. Ayrıca veri seti indirmeye gerek yoktur.
 
-### 1. Baseline CNN
-- Three convolutional layers
+## 3. Kullanılan Modeller
+
+### 3.1. Baseline CNN
+
+Başlangıç performansını belirlemek amacıyla sıfırdan geliştirilen CNN modelidir.
+
+- Convolutional Layers (32, 64, 128 filtre)
+- ReLU
 - Max Pooling
 - Global Average Pooling
+- Dense Layer
 - Dropout
-- Softmax classification
+- Softmax
 
-### 2. CNN with Data Augmentation
+### 3.2. CNN + Data Augmentation
+
+Baseline CNN mimarisine veri artırma teknikleri eklenerek modelin genelleme performansının iyileştirilmesi amaçlanmıştır.
+
+Kullanılan veri artırma teknikleri:
+
 - Random Horizontal Flip
 - Random Rotation
 - Random Zoom
 - Random Contrast
 
-### 3. MobileNetV2
-- ImageNet pretrained weights
-- Transfer Learning
-- Feature Extraction
-- Fine-tuning
+### 3.3. MobileNetV2 + Transfer Learning
 
-## Experimental Results
+Önceki modellerin yüksek validation accuracy değerlerine rağmen test verisinde yeterli başarıyı gösterememesi nedeniyle Transfer Learning yaklaşımı uygulanmıştır.
+
+ImageNet üzerinde önceden eğitilmiş MobileNetV2 modeli kullanılmıştır.
+
+Eğitim iki aşamada gerçekleştirilmiştir:
+
+**Feature Extraction:** Önceden eğitilmiş katmanlar dondurularak yalnızca yeni sınıflandırma katmanı eğitilmiştir.
+
+**Fine-tuning:** MobileNetV2 modelinin son 30 katmanı seçilmiş, Batch Normalization katmanları dondurulmuş ve düşük learning rate ile eğitim gerçekleştirilmiştir.
+
+## 4. Model Karşılaştırması
 
 | Model | Accuracy | Precision | Recall | F1-score | Test Loss |
 |---|---:|---:|---:|---:|---:|
-| Baseline CNN | 73.92% | 0.8110 | 0.7392 | 0.7015 | 1.2208 |
-| CNN + Augmentation | 69.35% | 0.8403 | 0.6935 | 0.6957 | 0.9689 |
-| MobileNetV2 + Fine-tuning | **99.19%** | **0.9921** | **0.9919** | **0.9919** | **0.0200** |
+| Baseline CNN | %73,92 | 0.8110 | 0.7392 | 0.7015 | 1.2208 |
+| CNN + Augmentation | %69,35 | 0.8403 | 0.6935 | 0.6957 | 0.9689 |
+| MobileNetV2 + Fine-tuning | **%99,19** | **0.9921** | **0.9919** | **0.9919** | **0.0200** |
 
-MobileNetV2 achieved the highest performance, correctly classifying 369 out of 372 test images.
+Precision, Recall ve F1-score değerleri macro averaging yöntemiyle hesaplanmıştır.
 
-## Technologies
+En başarılı model MobileNetV2 olmuştur.
+
+- Test görüntüsü: 372
+- Doğru tahmin: 369
+- Yanlış tahmin: 3
+- Test Accuracy: %99,19
+
+Model yalnızca üç Paper görüntüsünü Rock olarak yanlış sınıflandırmıştır.
+
+## 5. Kullanılan Teknolojiler
 
 - Python
-- TensorFlow / Keras
+- TensorFlow
+- Keras
 - NumPy
 - Pandas
 - Matplotlib
@@ -61,47 +93,101 @@ MobileNetV2 achieved the highest performance, correctly classifying 369 out of 3
 - Google Colab
 - JupyterLab
 
-## Repository Structure
+## 6. Repository Yapısı
 
 ```text
 DLA-project/
-├── notebooks/
-├── results/
-├── requirements.txt
-├── README.md
+├── notebooks/          # Projenin Jupyter Notebook dosyası
+├── results/            # Final proje raporu
+├── requirements.txt    # Gerekli Python kütüphaneleri
+├── README.md           # Proje açıklaması
 └── .gitignore
 ```
 
-## Installation and Usage
+## 7. Projeyi Çalıştırma
 
-Clone the repository:
+Repository private olduğu için öncelikle GitHub üzerinden gönderilen Collaborator davetinin kabul edilmesi gerekmektedir.
+
+Projeyi çalıştırmak için aşağıdaki iki yöntemden biri tercih edilebilir.
+
+### Yöntem 1: Google Colab (Önerilen)
+
+Projenin eğitim ve değerlendirme işlemleri Google Colab ortamında gerçekleştirilmiştir.
+
+1. Repository içerisindeki `notebooks/` klasörüne girin.
+2. `.ipynb` uzantılı notebook dosyasını indirin.
+3. [Google Colab](https://colab.research.google.com/) adresine girin.
+4. Dosya → Not Defteri Yükle seçeneğine tıklayın.
+5. İndirdiğiniz notebook dosyasını yükleyin.
+6. Çalışma Zamanı → Çalışma Zamanı Türünü Değiştir seçeneğine tıklayın.
+7. Mevcutsa donanım hızlandırıcı olarak T4 GPU seçin.
+8. Çalışma Zamanı → Tümünü Çalıştır seçeneğine tıklayın.
+
+Veri seti ve MobileNetV2 modelinin pretrained ağırlıkları otomatik olarak indirilecektir.
+
+Google Colab ortamında gerekli kütüphanelerin büyük bölümü hazır bulunmaktadır.
+
+### Yöntem 2: Kendi Bilgisayarınızda JupyterLab ile Çalıştırma
+
+Bilgisayarınızda Git ve Anaconda kurulu olmalıdır.
+
+#### Adım 1 — Repository'yi klonlama
+
+Terminal veya Anaconda Prompt üzerinden:
 
 ```bash
 git clone https://github.com/suudenascetin/DLA-project.git
 cd DLA-project
 ```
 
-Install the required dependencies:
+#### Adım 2 — Python ortamı oluşturma
 
 ```bash
-pip install -r requirements.txt
+conda create -n rps-project python=3.11 -y
+conda activate rps-project
 ```
 
-Launch JupyterLab:
+#### Adım 3 — Gerekli kütüphaneleri yükleme
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+#### Adım 4 — JupyterLab başlatma
 
 ```bash
 jupyter lab
 ```
 
-Open the notebook in the `notebooks` directory.
+#### Adım 5 — Notebook'u çalıştırma
 
-Alternatively, the notebook can be opened directly in Google Colab. GPU acceleration is recommended for model training.
+1. `notebooks/` klasörüne girin.
+2. `.ipynb` dosyasını açın.
+3. Uygun Python kernel'ini seçin.
+4. Run → Run All Cells seçeneğine tıklayın.
 
-Saved notebook outputs can be examined without retraining the models. Retraining may produce slightly different results.
+## 8. Önemli Notlar
 
-## Limitations
+- Sadece projeyi incelemek ve sunuma hazırlanmak için modelleri yeniden eğitmenize gerek yoktur.
+- Notebook içerisinde eğitim çıktıları, grafikler ve değerlendirme sonuçları kayıtlıdır.
+- Tüm hücrelerin yeniden çalıştırılması modelleri yeniden eğitecektir.
+- Yeniden eğitim sonucunda performans değerleri farklılık gösterebilir.
+- GPU kullanılması eğitim süresini azaltabilir.
+- Veri setinin ve pretrained ağırlıkların indirilmesi için internet bağlantısı gereklidir.
+- Yerel Python ortamında çalışma ayrıca test edilmemiştir.
 
-- Limited dataset diversity
-- No independent real-world evaluation
-- Experiments were not repeated across multiple random seeds
-- The test dataset was examined during earlier development
+## 9. Projenin Sınırlılıkları
+
+- Veri setinin çeşitliliği sınırlıdır.
+- Modelin gerçek dünya koşullarındaki performansı değerlendirilmemiştir.
+- Deneyler birden fazla random seed ile tekrarlanmamıştır.
+- Test veri seti önceki model geliştirme aşamalarında da incelenmiştir.
+- Daha güçlü bir genelleme değerlendirmesi için bağımsız bir veri seti kullanılabilir.
+
+## 10. Sonuç
+
+Üç farklı Deep Learning yaklaşımı geliştirilmiş, eğitilmiş ve karşılaştırılmıştır.
+
+MobileNetV2 modeli, Transfer Learning ve Fine-tuning sonucunda %99,19 test accuracy değerine ulaşarak en başarılı model olmuştur.
+
+Bu proje Deep Learning dersi kapsamında akademik amaçlarla geliştirilmiştir.
