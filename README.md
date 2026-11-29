@@ -19,11 +19,11 @@ Projede toplam 2.892 RGB görüntü içeren Rock Paper Scissors veri seti kullan
 | Training | 2.016 |
 | Validation | 504 |
 | Test | 372 |
-| Toplam | 2.892 |
+| **Toplam** | **2.892** |
 
 Orijinal görüntüler 300 × 300 piksel boyutundadır. Eğitim öncesinde görüntüler 128 × 128 piksel boyutuna dönüştürülmüştür.
 
-Veri seti notebook içerisindeki kodlar aracılığıyla otomatik olarak indirilmektedir. Ayrıca veri seti indirmeye gerek yoktur.
+Veri seti notebook içerisindeki kodlar aracılığıyla otomatik olarak indirilmektedir. Manuel olarak veri seti indirmeye gerek yoktur.
 
 ## 3. Kullanılan Modeller
 
@@ -58,9 +58,9 @@ ImageNet üzerinde önceden eğitilmiş MobileNetV2 modeli kullanılmıştır.
 
 Eğitim iki aşamada gerçekleştirilmiştir:
 
-**Feature Extraction:** Önceden eğitilmiş katmanlar dondurularak yalnızca yeni sınıflandırma katmanı eğitilmiştir.
+**Feature Extraction:** Önceden eğitilmiş katmanlar dondurularak yalnızca yeni sınıflandırma katmanının ağırlıkları eğitilmiştir.
 
-**Fine-tuning:** MobileNetV2 modelinin son 30 katmanı seçilmiş, Batch Normalization katmanları dondurulmuş ve düşük learning rate ile eğitim gerçekleştirilmiştir.
+**Fine-tuning:** MobileNetV2 modelinin son 30 katmanı seçilmiş, Batch Normalization katmanları dondurulmuş ve eğitime açık katmanlar düşük learning rate ile yeniden eğitilmiştir.
 
 ## 4. Model Karşılaştırması
 
@@ -98,7 +98,7 @@ Model yalnızca üç Paper görüntüsünü Rock olarak yanlış sınıflandırm
 ```text
 DLA-project/
 ├── notebooks/          # Projenin Jupyter Notebook dosyası
-├── results/            # Final proje raporu
+├── results/            # Final proje raporu (PDF)
 ├── requirements.txt    # Gerekli Python kütüphaneleri
 ├── README.md           # Proje açıklaması
 └── .gitignore
@@ -112,33 +112,55 @@ Projeyi çalıştırmak için aşağıdaki iki yöntemden biri tercih edilebilir
 
 ### Yöntem 1: Google Colab (Önerilen)
 
-Projenin eğitim ve değerlendirme işlemleri Google Colab ortamında gerçekleştirilmiştir.
+Bu yöntem için bilgisayarınıza Python, Anaconda, Git veya JupyterLab kurmanız gerekmez. Google hesabınızın ve internet bağlantınızın olması yeterlidir.
 
-1. Repository içerisindeki `notebooks/` klasörüne girin.
-2. `.ipynb` uzantılı notebook dosyasını indirin.
-3. [Google Colab](https://colab.research.google.com/) adresine girin.
-4. Dosya → Not Defteri Yükle seçeneğine tıklayın.
-5. İndirdiğiniz notebook dosyasını yükleyin.
-6. Çalışma Zamanı → Çalışma Zamanı Türünü Değiştir seçeneğine tıklayın.
-7. Mevcutsa donanım hızlandırıcı olarak T4 GPU seçin.
-8. Çalışma Zamanı → Tümünü Çalıştır seçeneğine tıklayın.
+#### Adım 1 — Notebook dosyasını indirme
 
-Veri seti ve MobileNetV2 modelinin pretrained ağırlıkları otomatik olarak indirilecektir.
+1. GitHub repository'sindeki `notebooks/` klasörüne girin.
+2. `.ipynb` uzantılı notebook dosyasını açın.
+3. Download raw file seçeneğini kullanarak dosyayı bilgisayarınıza indirin.
 
-Google Colab ortamında gerekli kütüphanelerin büyük bölümü hazır bulunmaktadır.
+#### Adım 2 — Google Colab'a yükleme
+
+1. [Google Colab](https://colab.research.google.com/) adresine girin.
+2. Google hesabınızla giriş yapın.
+3. File → Upload notebook (Dosya → Not defteri yükle) seçeneğine tıklayın.
+4. İndirdiğiniz `.ipynb` dosyasını yükleyin.
+
+#### Adım 3 — GPU etkinleştirme
+
+1. Runtime → Change runtime type (Çalışma zamanı → Çalışma zamanı türünü değiştir) seçeneğine tıklayın.
+2. Hardware accelerator (Donanım hızlandırıcı) bölümünden mevcutsa T4 GPU'yu seçin.
+3. Save (Kaydet) butonuna tıklayın.
+
+#### Adım 4 — Projeyi çalıştırma
+
+Runtime → Run all (Çalışma zamanı → Tümünü çalıştır) seçeneğine tıklayın.
+
+Notebook içerisindeki hücreler sırasıyla çalıştırılacaktır.
+
+- Veri seti otomatik olarak indirilecektir.
+- MobileNetV2 modelinin önceden eğitilmiş ağırlıkları otomatik olarak indirilecektir.
+- Gerekli kütüphanelerin büyük bölümü Google Colab ortamında hazır bulunmaktadır.
+- Üç model sırasıyla eğitilecek ve değerlendirilecektir.
+- Eğitim grafikleri, confusion matrix ve model karşılaştırma sonuçları oluşturulacaktır.
+
+GPU kullanılamıyorsa proje CPU ile de çalıştırılabilir ancak eğitim süresi uzayabilir.
 
 ### Yöntem 2: Kendi Bilgisayarınızda JupyterLab ile Çalıştırma
 
-Bilgisayarınızda Git ve Anaconda kurulu olmalıdır.
+Aşağıdaki yöntem için bilgisayarınızda Git ve Anaconda kurulu olmalıdır.
 
 #### Adım 1 — Repository'yi klonlama
 
-Terminal veya Anaconda Prompt üzerinden:
+Anaconda Prompt veya uygun bir terminal üzerinden aşağıdaki komutları çalıştırın:
 
 ```bash
 git clone https://github.com/suudenascetin/DLA-project.git
 cd DLA-project
 ```
+
+Alternatif olarak GitHub repository'sindeki Code → Download ZIP seçeneğiyle projeyi indirebilir, ZIP dosyasını çıkartarak proje klasörüne girebilirsiniz.
 
 #### Adım 2 — Python ortamı oluşturma
 
@@ -159,22 +181,28 @@ python -m pip install -r requirements.txt
 jupyter lab
 ```
 
+JupyterLab tarayıcı üzerinden açılacaktır.
+
 #### Adım 5 — Notebook'u çalıştırma
 
 1. `notebooks/` klasörüne girin.
-2. `.ipynb` dosyasını açın.
-3. Uygun Python kernel'ini seçin.
+2. `.ipynb` uzantılı notebook dosyasını açın.
+3. Oluşturduğunuz Python ortamına ait kernel'i seçin.
 4. Run → Run All Cells seçeneğine tıklayın.
+
+Veri seti otomatik olarak indirilecek ve model eğitimleri başlayacaktır.
 
 ## 8. Önemli Notlar
 
 - Sadece projeyi incelemek ve sunuma hazırlanmak için modelleri yeniden eğitmenize gerek yoktur.
 - Notebook içerisinde eğitim çıktıları, grafikler ve değerlendirme sonuçları kayıtlıdır.
+- `results/` klasöründeki PDF dosyasından da projenin tamamını inceleyebilirsiniz.
 - Tüm hücrelerin yeniden çalıştırılması modelleri yeniden eğitecektir.
 - Yeniden eğitim sonucunda performans değerleri farklılık gösterebilir.
 - GPU kullanılması eğitim süresini azaltabilir.
 - Veri setinin ve pretrained ağırlıkların indirilmesi için internet bağlantısı gereklidir.
-- Yerel Python ortamında çalışma ayrıca test edilmemiştir.
+- Kütüphanelerin sürümleri sabitlenmediği için farklı çalışma ortamlarında sürüm farklılıkları oluşabilir.
+- Yerel Python ortamında çalışma ayrıca test edilmemiştir. Bu nedenle Google Colab kullanılması önerilmektedir.
 
 ## 9. Projenin Sınırlılıkları
 
@@ -188,6 +216,8 @@ jupyter lab
 
 Üç farklı Deep Learning yaklaşımı geliştirilmiş, eğitilmiş ve karşılaştırılmıştır.
 
-MobileNetV2 modeli, Transfer Learning ve Fine-tuning sonucunda %99,19 test accuracy değerine ulaşarak en başarılı model olmuştur.
+CNN modeline Data Augmentation uygulanması test accuracy değerinde iyileşme sağlamamış ancak precision değerini artırmış ve test loss değerini düşürmüştür.
+
+MobileNetV2 modeli ise Transfer Learning ve Fine-tuning sonucunda %99,19 test accuracy değerine ulaşarak değerlendirilen modeller arasında en başarılı model olmuştur.
 
 Bu proje Deep Learning dersi kapsamında akademik amaçlarla geliştirilmiştir.
